@@ -2,16 +2,37 @@
 
 A small FastAPI service that stores balances as integer paise in SQLite. Transfers run inside a SQLite `BEGIN IMMEDIATE` transaction, so concurrent requests cannot spend the same funds. An optional `Idempotency-Key` header makes repeated transfer requests safe.
 
-## Run
+## Quick start (Windows PowerShell)
 
-From this directory, install dependencies and start the API:
+These commands clone the repository into the `Desktop` folder inside your Windows user folder (for example, `C:\Users\YourName\Desktop\A-small-wallet-API`):
 
-```bash
+```powershell
+cd "$HOME\Desktop"
+git clone https://github.com/PintuBiswas6285/A-small-wallet-API.git
+cd A-small-wallet-API
+
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+
+python -m uvicorn app.main:app --reload
 ```
 
-The API is available at `http://127.0.0.1:8000`; interactive docs are at `/docs`. The database is `wallet.db` in the current directory. Set `WALLET_DB_PATH` to change its location.
+The API is available at `http://127.0.0.1:8000`; interactive docs are at `http://127.0.0.1:8000/docs`. The SQLite database is created as `wallet.db` in the project folder. Set `WALLET_DB_PATH` to change its location.
+
+If PowerShell prevents virtual-environment activation, skip the activation line and use the virtual environment's Python directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+To update an existing clone on your Desktop with the latest `main` branch:
+
+```powershell
+cd "$HOME\Desktop\A-small-wallet-API"
+git pull origin main
+```
 
 ## API
 
@@ -24,7 +45,9 @@ Amounts must be positive whole numbers of paise. Transfers that would overdraw a
 
 ## Tests
 
-```bash
+Run from the project folder with the virtual environment activated:
+
+```powershell
 python -m pytest
 ```
 
